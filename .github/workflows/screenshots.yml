@@ -20,7 +20,7 @@ jobs:
           npm i --no-save --no-package-lock playwright-core > /dev/null
           cat > shot.mjs <<'J'
           import { chromium } from 'playwright-core';
-          const b = await chromium.launch({ channel: 'chrome' });
+          const b = await chromium.launch({ timeout: 20000, channel: 'chrome' });
           const errors = [];
           const open = async o => { const p = await b.newPage(o); p.on('pageerror', e => errors.push(e)); p.on('console', m => m.type() === 'error' && errors.push(m.text())); return p; };
           for (const [name, o] of [['dashboard', { viewport: { width: 1040, height: 900 } }], ['dark', { viewport: { width: 420, height: 900 }, colorScheme: 'dark' }]]) {
