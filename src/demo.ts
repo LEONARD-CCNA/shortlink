@@ -35,7 +35,7 @@ export function demo(db: DatabaseSync, config: Config): void {
       for (const [i, code] of codes.entries()) {
         const busy = [12 + day * 1.8 + (day > 22 ? 30 : 0), weekend ? 2 : 18, 6][i]!;
         for (let n = Math.round(busy * (0.7 + random() * 0.6)); n > 0; n--) {
-          at = Math.min(end, start + random() * 80_000_000);
+          at = Math.floor(Math.min(end, start + random() * 80_000_000));
           const agent = pick([[PHONE, 60], [IPHONE, 14], [LAPTOP, 18], [FIREFOX, 4], [BOT, 4]]);
           links.open(code, agent === BOT);
           clicks.record(code, {

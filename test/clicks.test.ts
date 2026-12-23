@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { fromEnvironment } from '../src/config.ts';
+import { demo } from '../src/demo.ts';
 import { readAgent, readReferrer } from '../src/visitor.ts';
 import { CHROME, server } from './setup.ts';
 
@@ -79,4 +81,14 @@ test('clicks can be saved as CSV', async t => {
   assert.match(lines[1]!, /^2027-01-10T06:00:00\.000Z,[\w-]{16},direct,desktop,Chrome,no$/);
   assert.match(lines[2]!, /,'=1\+1,/, 'a spreadsheet must not run this');
   assert.match(String(r.headers['content-disposition']), /filename="a.csv"/);
+});
+
+test('the demo fills an empty database, and only that', async t => {
+  const s = await server(t);
+  demo(s.db, fromEnvironment({}));
+  s.clock.now = Date.now();
+  const links = (await s.api('GET', '/links')).json as { code: string; clicks: number }[];
+  assert.equal(links.length, 3);
+  for (const l of links) assert.ok(l.clicks > 50 && l.clicks >= (await s.api('GET', `/links/${l.code}/stats?days=31`)).json.clicks);
+  assert.throws(() => demo(s.db, fromEnvironment({})), /empty/);
 });
