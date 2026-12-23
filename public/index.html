@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>shortlink</title>
+<link rel="stylesheet" href="/app/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header><strong>shortlink</strong><span id="who"></span><button id="leave" type="button" hidden>Sign out</button></header>
+<main>
+<form id="enter" class="card" hidden>
+  <h1>Sign in with your key</h1>
+  <label>Key <input name="key" type="password" required placeholder="sl_..." autocomplete="off"></label>
+  <p class="quiet">Make one with <code>shortlink key add NAME</code>. It's kept in this tab only.</p>
+  <button class="main">Sign in</button>
+</form>
+<div id="app" hidden>
+  <form id="make" class="card">
+    <h2>New link</h2>
+    <div class="row">
+      <label class="wide">Address <input name="url" type="url" required maxlength="2048" placeholder="https://example.com/a/long/address"></label>
+      <label>Alias <input name="alias" maxlength="50" placeholder="made up if empty"></label>
+    </div>
+    <div class="row">
+      <label class="wide">Title <input name="title" maxlength="200"></label>
+      <label>Ends <input name="expires" type="datetime-local"></label>
+      <label>Most openings <input name="maxOpens" type="number" min="1" max="1000000000"></label>
+    </div>
+    <button class="main">Shorten</button>
+    <p id="made" role="status" hidden></p>
+  </form>
+  <section id="stats" class="card" hidden></section>
+  <section class="card">
+    <div class="head"><h2>Links</h2><input id="search" type="search" placeholder="Search" aria-label="Search links"></div>
+    <div class="scroll"><table><thead><tr><th>Link</th><th>Goes to</th><th class="n">Clicks</th><th>State</th></tr></thead><tbody id="links"></tbody></table></div>
+    <button id="more" type="button" hidden>Show more</button>
+  </section>
+</div>
+<p id="error" role="alert" hidden></p>
+</main>
+<div id="tip" hidden></div>
+<script src="/app/app.js"></script>
+</body>
+</html>
