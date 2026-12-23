@@ -22,7 +22,7 @@ button.main { background: var(--button); border-color: var(--button); color: #ff
 .scroll { overflow-x: auto; } table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; padding: .5rem .6rem .5rem 0; border-top: 1px solid var(--line); vertical-align: top; } thead th { border: 0; color: var(--quiet); font-weight: 500; font-size: .85rem; }
 .n { text-align: right; font-variant-numeric: tabular-nums; } td.to { max-width: 24rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-td button { border: 0; padding: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+td button { text-align: left; border: 0; padding: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .figures { display: flex; gap: 2rem; margin: .8rem 0 1rem; } .figures strong { display: block; font-size: 1.7rem; line-height: 1.2; } .figures span { color: var(--quiet); font-size: .85rem; }
 svg { display: block; width: 100%; height: auto; } svg text { fill: var(--quiet); font-size: 11px; }
 .grid { stroke: var(--line); } .axis { stroke: var(--base); } .bar { fill: var(--mark); } .hit { fill: transparent; } g:hover > .bar, g:focus > .bar { fill: var(--mark-strong); } g:focus { outline: none; }

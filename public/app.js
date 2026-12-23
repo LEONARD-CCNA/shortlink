@@ -98,7 +98,7 @@ function top(title, rows, total) {
 
 /** Clicks for each day. */
 function bars(days) {
-  const width = 900, height = 220, left = 40, bottom = 24, plot = height - bottom - 8;
+  const width = Math.max(280, $('app').clientWidth - 40), height = 220, left = 40, bottom = 24, plot = height - bottom - 8;
   const most = Math.max(1, ...days.map(d => d.clicks));
   const step = [1, 2, 5].flatMap(n => [n, n * 10, n * 100, n * 1000, n * 10000, n * 100000]).sort((a, b) => a - b).find(n => most / n <= 4) || most;
   const roof = Math.ceil(most / step) * step;
@@ -109,7 +109,7 @@ function bars(days) {
   for (let n = 0; n <= roof; n += step) {
     chart.append(svg('line', { class: n ? 'grid' : 'axis', x1: left, x2: width, y1: y(n), y2: y(n) }), svg('text', { x: left - 8, y: y(n) + 4, 'text-anchor': 'end' }, count(n)));
   }
-  const every = Math.ceil(days.length / 8);
+  const every = Math.ceil(days.length / (width / 110));
   days.forEach((d, i) => {
     const x = left + each * i + (each - bar) / 2;
     const tall = y(0) - y(d.clicks);
@@ -119,9 +119,10 @@ function bars(days) {
     const show = () => {
       const box = g.getBoundingClientRect();
       $('tip').textContent = `${date(d.day, { weekday: 'short', day: 'numeric', month: 'short' })}: ${plural(d.clicks, 'click')}, ${plural(d.visitors, 'visitor')}`;
-      $('tip').style.left = `${Math.min(innerWidth - 120, Math.max(120, box.x + box.width / 2))}px`;
       $('tip').style.top = `${box.bottom - box.height * tall / y(0)}px`;
       $('tip').hidden = false;
+      const half = $('tip').offsetWidth / 2 + 8;
+      $('tip').style.left = `${Math.min(innerWidth - half, Math.max(half, box.x + box.width / 2))}px`;
     };
     const hide = () => { $('tip').hidden = true; };
     g.addEventListener('pointerenter', show); g.addEventListener('pointerleave', hide); g.addEventListener('focus', show); g.addEventListener('blur', hide);
